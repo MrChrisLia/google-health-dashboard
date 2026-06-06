@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Four-colour Google mark, matching the header logo -->
+  <defs>
+    <clipPath id="ring"><circle cx="16" cy="16" r="15"/></clipPath>
+  </defs>
+  <g clip-path="url(#ring)">
+    <rect x="0"  y="0"  width="16" height="16" fill="#ea4335"/>
+    <rect x="16" y="0"  width="16" height="16" fill="#fbbc04"/>
+    <rect x="0"  y="16" width="16" height="16" fill="#34a853"/>
+    <rect x="16" y="16" width="16" height="16" fill="#4285f4"/>
+  </g>
+  <!-- White centre with a heartbeat line for the health theme -->
+  <circle cx="16" cy="16" r="8.5" fill="#fff"/>
+  <path d="M9 16 h2.5 l1.4 -3.4 l2.2 6.4 l1.6 -4.2 l1 1.2 H23"
+        fill="none" stroke="#ea4335" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

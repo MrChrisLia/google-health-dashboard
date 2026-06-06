@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Health Dashboard</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("ghd_theme") || "dark";</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta name="theme-color" content="#1a73e8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Material+Symbols+Outlined&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Identity Services: browser OAuth 2.0 token flow -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <!-- Chart.js for the steps trend -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="g-logo" aria-hidden="true"></span>
+      <h1>Health</h1>
+    </div>
+    <div id="devices" class="header-devices"></div>
+    <div class="actions">
+      <span id="status-pill" class="pill pill-idle">Not connected</span>
+      <button id="theme-btn" class="btn btn-ghost" title="Toggle light / dark" aria-label="Toggle theme">🌙</button>
+      <button id="refresh-btn" class="btn" hidden>↻ Refresh</button>
+      <button id="connect-btn" class="btn btn-primary">Connect Google Health</button>
+      <button id="disconnect-btn" class="btn btn-ghost" hidden>Disconnect</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="banner" class="banner">
+      <strong>Demo mode.</strong> Showing sample data. Add your Google Cloud
+      <code>CLIENT_ID</code> in <code>config.js</code> to pull your real health data.
+      See <code>README.md</code> for the 5-minute setup.
+    </section>
+
+    <section class="profile-row" id="profile-row" hidden>
+      <div class="avatar" id="avatar">—</div>
+      <div>
+        <div class="profile-name" id="profile-name">Connected</div>
+        <div class="profile-sub" id="profile-sub">Google Health API</div>
+      </div>
+      <div class="range-picker">
+        <label for="range-select">Range</label>
+        <select id="range-select">
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs" role="tablist">
+      <button class="tab" data-tab="today"   role="tab">Today</button>
+      <button class="tab" data-tab="fitness" role="tab">Fitness</button>
+      <button class="tab" data-tab="sleep"   role="tab">Sleep</button>
+      <button class="tab" data-tab="health"  role="tab">Health</button>
+    </nav>
+
+    <section class="sleep-cards" id="sleep-summary" hidden></section>
+
+    <section class="grid" id="cards">
+      <!-- metric cards injected by app.js -->
+    </section>
+    <p id="empty-state" class="muted" hidden>No health data found in this view yet.</p>
+
+    <section class="panel" id="sleep-detail" hidden></section>
+    <section class="panel" id="activities-panel" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <span>Built against the Google Health API (v4) · <code>health.googleapis.com</code></span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <div id="metric-modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="modal-icon" id="modal-icon"></span>
+        <div>
+          <div class="modal-title" id="modal-title"></div>
+          <div class="modal-value" id="modal-value"></div>
+        </div>
+      </div>
+      <canvas id="modal-canvas" height="220"></canvas>
+      <div class="modal-sub muted" id="modal-sub"></div>
+      <div id="modal-reco" class="reco" hidden></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
